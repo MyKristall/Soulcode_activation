@@ -1,0 +1,23 @@
+<!doctype html><html lang="ru"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Активация индивидуальных кодов Души</title>
+<style>
+body{font-family:Arial,sans-serif;background:linear-gradient(#020617,#1e1b4b,#0f172a);color:#fff;min-height:100vh;padding:20px}
+.wrap{max-width:700px;margin:auto}.card{background:rgba(255,255,255,.08);padding:20px;border-radius:20px;margin:15px 0}
+input,button{width:100%;padding:14px;border-radius:14px;border:none;margin:8px 0}button{background:#10b981;font-weight:bold}
+.grid{display:grid;grid-template-columns:repeat(3,1fr);gap:10px}.cell{background:rgba(255,255,255,.08);padding:14px;border-radius:14px;text-align:center}
+h1{text-align:center}p{text-align:center;color:#a7f3d0}
+</style></head><body><div class='wrap'><h1>♾️ Активация индивидуальных кодов Души</h1><p>Ключ к твоей энергии</p>
+<div class='card'><input id='date' placeholder='ДД.ММ.ГГГГ'><button onclick='calc()'>Рассчитать</button></div>
+<div id='out'></div></div>
+<script>
+function fold12(n){while(n>12){n=String(n).split('').reduce((a,b)=>a+ +b,0)}return n===0?12:n}
+function higher(d,m,y){y=String(y);let first=+y.slice(0,2);let second=y.slice(2).split('').reduce((a,b)=>a+ +b,0);while(second>9){second=String(second).split('').reduce((a,b)=>a+ +b,0)}return d+m+first+second}
+function calc(){
+let p=document.getElementById('date').value.split('.'); if(p.length!=3)return;
+let d=+p[0],m=+p[1],y=+p[2];
+let p1=fold12(String(d).split('').reduce((a,b)=>a+ +b,0)),p2=fold12(m),p3=fold12(String(y).split('').reduce((a,b)=>a+ +b,0));
+let p4=fold12(p1+p2),p5=fold12(p1+p3),p6=fold12(p2+p3),p7=fold12(p4+p5),p8=fold12(p4+p6),p9=fold12(p5+p6),p10=fold12(p7+p8),p11=fold12(p7+p9),p12=fold12(p8+p9);
+let soul=[fold12(p4+p7),fold12(p5+p8),fold12(p6+p9)];
+let vals=[p10,p11,p12,p7,p8,p9,p4,p5,p6,p1,p2,p3];
+document.getElementById('out').innerHTML="<div class='card'><div class='grid'>"+vals.map(v=>"<div class='cell'>"+v+"</div>").join('')+"</div></div><div class='card'>Высшее Я: <b>"+higher(d,m,y)+"</b></div><div class='card'>Код Души: <b>"+soul.join(' - ')+"</b></div>";
+}
+</script></body></html>
